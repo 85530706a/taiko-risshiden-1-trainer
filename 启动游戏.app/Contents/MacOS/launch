@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+cd -- "$(dirname -- "$0")/../../../游戏文件"
+exec /opt/homebrew/bin/dosbox-x -defaultconf -conf ../dosbox.conf -exit

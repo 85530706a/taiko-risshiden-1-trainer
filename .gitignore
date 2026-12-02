@@ -1,0 +1,8 @@
+# 游戏本体（KOEI 版权所有，不随仓库分发）
+游戏文件/
+
+# 个人设置和系统文件
+修改器/trainer_settings.json
+修改器/__pycache__/
+.DS_Store
+启动游戏.app/Contents/_CodeSignature/
