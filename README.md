@@ -1,4 +1,12 @@
-# 太阁立志传1 热修改器（DOS 繁体中文版）
+# 太阁立志传1 热修改器 · Taikō Risshiden (1992) Live Trainer
+
+**[中文](#中文) | [English](#english)**
+
+---
+
+<a id="中文"></a>
+
+## 中文
 
 给 KOEI《太閤立志傳》初代（1992，DOS 繁体中文版）做的**实时内存修改器**，附带从游戏代码里读出来的主线剧情攻略。
 
@@ -10,7 +18,7 @@
 
 ---
 
-## 功能
+### 功能
 
 **战斗**
 - 决斗：抽签必中中间（拼死攻击）、一击必杀、无敌
@@ -39,7 +47,7 @@
 
 ---
 
-## 原理
+### 原理
 
 DOSBox-X 的配置里打开 `mcp_server=27651` 后，DOSBox-X 会主动连到本机 `127.0.0.1:27651`。修改器就是监听这个端口的服务，连上后用 DOSBox-X 调试器命令读写内存：
 
@@ -51,7 +59,7 @@ DOSBox-X 的配置里打开 `mcp_server=27651` 后，DOSBox-X 会主动连到本
 
 ---
 
-## 需要什么
+### 需要什么
 
 - 你自己的《太閤立志傳》初代 DOS 繁体中文版游戏文件（`MAIN.EXE`、`MESSAGE.DAT`、`KoeiCht.txt` 等）
 - 支持 `mcp_server` 选项的 **DOSBox-X**
@@ -61,7 +69,7 @@ DOSBox-X 的配置里打开 `mcp_server=27651` 后，DOSBox-X 会主动连到本
 
 ---
 
-## 安装和使用
+### 安装和使用
 
 1. 把游戏文件放进 `游戏文件/` 文件夹（跟 `修改器/` 同一层）。
 2. 确认 `dosbox.conf` 里有 `mcp_server=27651`。仓库里附带的就是一份可用的配置。
@@ -84,7 +92,7 @@ DOSBox-X 的配置里打开 `mcp_server=27651` 后，DOSBox-X 会主动连到本
 
 ---
 
-## 文档
+### 文档
 
 - [修改器使用说明.md](修改器使用说明.md)：面板上每个按钮怎么用，以及极速通关路线
 - [主线剧情攻略.md](主线剧情攻略.md)：每个主线事件的触发条件（从游戏代码读出来的）和卡关排查
@@ -93,11 +101,109 @@ DOSBox-X 的配置里打开 `mcp_server=27651` 后，DOSBox-X 会主动连到本
 
 ---
 
-## 免责声明
+### 免责声明
 
 - 这是个人兴趣项目，与 KOEI TECMO 无关。
 - 修改器会实时改写游戏内存。虽然不碰存档文件，但改出来的游戏状态你存档后就会存进去。**用之前请多备份存档。**
 
-## 许可证
+### 许可证
+
+[MIT](LICENSE)
+
+---
+
+<a id="english"></a>
+
+## English
+
+A **live memory trainer** for KOEI's *Taikō Risshiden* (太閤立志傳, 1992), DOS Traditional Chinese edition, plus a main-story guide whose event conditions were read directly from the game code.
+
+- **Live patching only**: it changes the running game's memory. It never edits save files or game files; close the trainer or quit the game and everything is back to normal.
+- **Web control panel**: open `http://127.0.0.1:27680` in a browser to see the game state in real time.
+- **Pure Python standard library**: Python 3.9+, no third-party packages.
+
+> This repository does **not** include the game. The game is copyrighted by KOEI TECMO; use your own legally owned copy.
+
+The panel and the documents are in Chinese.
+
+### Features
+
+**Battles**
+- Duels: the move roulette always lands on the center (all-out attack), one-hit kill, invincibility
+- Army battles: enemy units drop to zero troops on contact; your units take no losses
+- ⚡ Move your units straight next to the strongest enemy unit, ignoring terrain and obstacles
+
+**Stats**
+- Lock money, max abilities, max skills, full HP, max merit
+- Keep your castles' war funds and rations full
+- Change rank (步兵頭 to 宿老), with an optional lock so the game cannot promote or demote you
+
+**Travel and tasks**
+- 🏃 Teleport to any castle or town, with simplified/traditional Chinese search
+- ⏩ Skip to the end of the month (straight to the next council meeting)
+- ✅ Complete the current task instantly; 📮 hand it in without visiting Nobunaga
+
+**Factions**
+- 🤝 Guaranteed defection (a castle lord brings his castle and troops)
+- 🏳 Whole-house surrender: absorbs a daimyo's castles and generals, following the game's own surrender routine
+- 🏁 Play the unification ending: after absorbing every house, rest one day to get the ending
+
+**Story**
+- 📜 Live main-story progress, with each condition of the next event marked ✔ / ✘
+- Automatic story patches: in the original game, *Burning of Mount Hiei* and *Battle of Mikatagahara* never trigger once you become a castle lord, and *Battle of Nagashino* waits on random AI targeting. The trainer removes these checks in memory.
+- 🗾 Live overview of every faction (castles, lords, troops, generals)
+
+### How it works
+
+With `mcp_server=27651` in its config, DOSBox-X connects out to `127.0.0.1:27651`. The trainer is the server on that port and drives the DOSBox-X debugger:
+
+- Read memory: `MEMDUMPBIN`
+- Write memory: `SM seg:off bytes`
+- Key input: through the 8042 keyboard controller ports, `OUTP 64` / `OUTP 60`
+
+Battle, teleport and story features patch the game's code in memory. The trainer carves 256 bytes out of free DOS memory as its own memory block (MCB name `TKTRAINR`), puts its stub code there, and redirects a few calls in the game to it. Addresses and data structures are documented in the comments of [`修改器/trainer.py`](修改器/trainer.py).
+
+### Requirements
+
+- Your own game files for *Taikō Risshiden* (DOS Traditional Chinese edition): `MAIN.EXE`, `MESSAGE.DAT`, `KoeiCht.txt`, and so on
+- **DOSBox-X** with support for the `mcp_server` option
+- Python 3.9 or later
+
+Only tested on macOS with Homebrew's `dosbox-x`. The trainer itself is cross-platform Python; on other systems you need your own launch script.
+
+### Setup
+
+1. Put the game files in `游戏文件/` (next to `修改器/`).
+2. Make sure `dosbox.conf` contains `mcp_server=27651`. The included config already does.
+3. Edit the `dosbox-x` path in `启动游戏.app/Contents/MacOS/launch` to match your install.
+4. Double-click **`启动游戏+修改器.command`**. It starts the trainer, then the game, and opens the control panel in your browser.
+   - Or start it by hand: `python3 修改器/trainer.py`, then launch the game yourself.
+5. After you load a save in the game, the top of the panel shows 「修改器运行中 ✔」 (trainer running).
+
+Layout:
+
+```
+.
+├── 修改器/trainer.py          the trainer (web panel included)
+├── 启动游戏+修改器.command     one-click launcher (macOS)
+├── 启动游戏.app/               game only, no trainer (macOS)
+├── dosbox.conf                DOSBox-X config (with mcp_server)
+├── 游戏文件/                   ← your own game files (not in this repo)
+└── *.md                       guides (Chinese)
+```
+
+### Documents (Chinese)
+
+- [修改器使用说明.md](修改器使用说明.md): every panel control, plus a speedrun route
+- [主线剧情攻略.md](主线剧情攻略.md): trigger conditions of each main-story event (read from the game code) and troubleshooting
+- [太阁立志传1攻略.md](太阁立志传1攻略.md): basic walkthrough
+- [全国城池武将一览.md](全国城池武将一览.md): every faction's castles and generals as of 1562
+
+### Disclaimer
+
+- A personal hobby project, not affiliated with KOEI TECMO.
+- The trainer rewrites game memory live. It never touches save files, but anything it changes is written into your save when you save in the game. **Back up your saves first.**
+
+### License
 
 [MIT](LICENSE)
