@@ -87,6 +87,7 @@ DOSBox-X 的配置里打开 `mcp_server=27651` 后，DOSBox-X 会主动连到本
 ├── 启动游戏.app/               只开游戏、不开修改器（macOS）
 ├── dosbox.conf                DOSBox-X 配置（含 mcp_server）
 ├── 游戏文件/                   ← 放你自己的游戏文件（不在仓库里）
+├── en/                        英文版攻略
 └── *.md                       攻略和说明
 ```
 
@@ -98,6 +99,8 @@ DOSBox-X 的配置里打开 `mcp_server=27651` 后，DOSBox-X 会主动连到本
 - [主线剧情攻略.md](主线剧情攻略.md)：每个主线事件的触发条件（从游戏代码读出来的）和卡关排查
 - [太阁立志传1攻略.md](太阁立志传1攻略.md)：游戏基础流程
 - [全国城池武将一览.md](全国城池武将一览.md)：1562 年时各家的城和武将
+
+英文版在 [`en/`](en/) 文件夹。
 
 ---
 
@@ -124,7 +127,7 @@ A **live memory trainer** for KOEI's *Taikō Risshiden* (太閤立志傳, 1992),
 
 > This repository does **not** include the game. The game is copyrighted by KOEI TECMO; use your own legally owned copy.
 
-The panel and the documents are in Chinese.
+The control panel is in Chinese; the guides are available in English (see [Documents](#documents)).
 
 ### Features
 
@@ -189,15 +192,20 @@ Layout:
 ├── 启动游戏.app/               game only, no trainer (macOS)
 ├── dosbox.conf                DOSBox-X config (with mcp_server)
 ├── 游戏文件/                   ← your own game files (not in this repo)
+├── en/                        English guides
 └── *.md                       guides (Chinese)
 ```
 
-### Documents (Chinese)
+### Documents
 
-- [修改器使用说明.md](修改器使用说明.md): every panel control, plus a speedrun route
-- [主线剧情攻略.md](主线剧情攻略.md): trigger conditions of each main-story event (read from the game code) and troubleshooting
-- [太阁立志传1攻略.md](太阁立志传1攻略.md): basic walkthrough
-- [全国城池武将一览.md](全国城池武将一览.md): every faction's castles and generals as of 1562
+English translations are in [`en/`](en/):
+
+- [Trainer Guide](en/Trainer-Guide.md): every panel control, plus a speedrun route
+- [Main Story Guide](en/Main-Story-Guide.md): trigger conditions of each main-story event (read from the game code) and troubleshooting
+- [Walkthrough](en/Walkthrough.md): basic walkthrough
+- [Castles and Generals (1562)](en/Castles-and-Generals-1562.md): every faction's castles and generals as of 1562
+
+The Chinese originals: [修改器使用说明.md](修改器使用说明.md), [主线剧情攻略.md](主线剧情攻略.md), [太阁立志传1攻略.md](太阁立志传1攻略.md), [全国城池武将一览.md](全国城池武将一览.md).
 
 ### Disclaimer
 
